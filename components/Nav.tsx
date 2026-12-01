@@ -90,21 +90,7 @@ export default function Nav({
         }}
       >
         <Link href={homeHref} className="site-nav-logo flex items-center" aria-label={copy.homeAria}>
-          <span
-            className="site-nav-logo-mark"
-            aria-hidden="true"
-            style={{
-              background: '#F2EBDF',
-              maskImage: "url('/rainier-logo-horizontal-black.png')",
-              maskPosition: 'center',
-              maskRepeat: 'no-repeat',
-              maskSize: 'contain',
-              WebkitMaskImage: "url('/rainier-logo-horizontal-black.png')",
-              WebkitMaskPosition: 'center',
-              WebkitMaskRepeat: 'no-repeat',
-              WebkitMaskSize: 'contain',
-            }}
-          />
+          <span className="site-nav-logo-mark" aria-hidden="true" />
         </Link>
 
         <div className="site-nav-actions site-nav-actions--desktop hidden md:flex items-center">

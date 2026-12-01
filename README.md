@@ -18,7 +18,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 Localized pages share the `app/[locale]` tree. The page auto-updates as you edit the relevant file there.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+全站通过 `next/font/local` 加载寒蝉活宋的三个字重。网站只发布 `app/fonts/subsets/` 中的 WOFF2 子集，覆盖固定文案和仓库内的活动快照。Notion 新内容中的其他汉字使用设备上的衬线字体。[字体来源与授权](https://github.com/Warren2060/ChillMovableType)
+
+更新静态文案后，运行 `uv run scripts/subset-fonts.py` 并提交更新的子集文件。生成脚本读取 `app/fonts/` 中的原始字库，常规构建直接使用已提交的子集。
 
 ## Learn More
 
