@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
+import mountain from '@/app/images/hero-mountain.webp'
 import { useModal } from '@/context/ModalContext'
 import type { Dictionary } from '@/lib/i18n-types'
 import type { Locale } from '@/lib/i18n-routing'
@@ -194,21 +195,11 @@ export default function HeroRain({
           <div className="home-hero-visual">
             <div ref={landscapeRef} className="home-hero-landscape">
               <Image
-                className="home-hero-background"
-                src="/images/hero-mountain-background.png"
-                alt=""
-                fill
-                preload
-                sizes="(max-width: 700px) calc(100vw - 36px), 52vw"
-              />
-              <Image
                 className="home-hero-mountain"
-                src="/images/hero-mountain-foreground.png"
+                src={mountain}
                 alt={copy.imageAlt}
-                width={860}
-                height={521}
-                loading="eager"
-                sizes="(max-width: 700px) calc(100vw - 36px), 56vw"
+                preload
+                unoptimized
               />
             </div>
 

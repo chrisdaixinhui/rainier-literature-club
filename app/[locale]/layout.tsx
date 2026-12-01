@@ -13,23 +13,24 @@ import { isLocale, locales } from '@/lib/i18n-routing'
 const chillHuoSong = localFont({
   src: [
     {
-      path: '../fonts/chill-huosong-regular.woff2',
+      path: '../fonts/subsets/chill-huosong-regular.woff2',
       weight: '400',
       style: 'normal',
     },
     {
-      path: '../fonts/chill-huosong-bold.woff2',
+      path: '../fonts/subsets/chill-huosong-bold.woff2',
       weight: '700',
       style: 'normal',
     },
     {
-      path: '../fonts/chill-huosong-exbold.woff2',
+      path: '../fonts/subsets/chill-huosong-exbold.woff2',
       weight: '800',
       style: 'normal',
     },
   ],
   display: 'swap',
   preload: false,
+  adjustFontFallback: false,
   variable: '--font-chill-huosong',
 })
 

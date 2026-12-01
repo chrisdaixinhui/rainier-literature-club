@@ -42,9 +42,10 @@ function getGalleryPosters(data: ActivitiesPayload): GalleryPoster[] {
     })
 }
 
-async function HomeContent({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
-  const activities = await getActivitiesPayload(locale)
-  const galleryPosters = getGalleryPosters(activities)
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  if (!isLocale(locale)) notFound()
+  const dictionary = getDictionary(locale)
   const { home } = dictionary
 
   return (
@@ -107,6 +108,20 @@ async function HomeContent({ locale, dictionary }: { locale: Locale; dictionary:
         <OfferScrollList copy={home.offers} activitiesHref={locale === 'en' ? '/en/activities' : '/activities'} />
       </section>
 
+      <Suspense fallback={null}>
+        <ActivitySections locale={locale} dictionary={dictionary} />
+      </Suspense>
+    </div>
+  )
+}
+
+async function ActivitySections({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
+  const activities = await getActivitiesPayload(locale)
+  const galleryPosters = getGalleryPosters(activities)
+  const { home } = dictionary
+
+  return (
+    <>
       {(activities.upcoming.length > 0 || activities.partners.length > 0) && (
         <UpcomingShowcase
           activities={activities.upcoming}
@@ -136,7 +151,7 @@ async function HomeContent({ locale, dictionary }: { locale: Locale; dictionary:
           allowFallback={locale === 'zh'}
         />
       </section>
-    </div>
+    </>
   )
 }
 
@@ -148,16 +163,4 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   return localizedPageMetadata(locale, 'home')
-}
-
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params
-  if (!isLocale(locale)) notFound()
-  const dictionary = getDictionary(locale)
-
-  return (
-    <Suspense fallback={null}>
-      <HomeContent locale={locale} dictionary={dictionary} />
-    </Suspense>
-  )
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import Image, { type ImageLoaderProps } from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import type { Dictionary } from '@/lib/i18n-types'
 
@@ -11,6 +12,10 @@ const IMAGES = [
 ]
 
 const INTERVAL = 4000
+
+function carouselImageUrl({ src, width }: ImageLoaderProps) {
+  return src.replace('/upload/', `/upload/c_limit,w_${width},f_auto,q_auto/`)
+}
 
 export default function ImageCarousel({ copy }: { copy: Dictionary['carousel'] }) {
   const [current, setCurrent] = useState(0)
@@ -51,16 +56,16 @@ export default function ImageCarousel({ copy }: { copy: Dictionary['carousel'] }
       onMouseLeave={() => setPaused(false)}
     >
       {IMAGES.map((src, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           key={src}
           src={src}
           alt={`${copy.imageAlt} ${i + 1}`}
+          loader={carouselImageUrl}
+          fill
+          sizes="(max-width: 900px) 100vw, 75vw"
+          loading="lazy"
+          fetchPriority="low"
           style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
             objectFit: 'cover',
             opacity: i === current ? 1 : 0,
             transition: 'opacity 0.8s ease-in-out',
